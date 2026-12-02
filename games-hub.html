@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FFF6C8; --bg2:#FFE98A; --card:#FFFFFF; --navy:#17233F; --ink:#17233F; --muted:#5B6B8A; --line:#FFE082;
+  --bg:#FFF6C8; --bg2:#FFE98A; --card:#FFFFFF; --navy:#17233F; --muted:#5B6B8A; --line:#FFE082;
   --coral:#FF5A3C; --teal:#00BFA6; --blue:#2979FF; --yellow:#FFB300; --pink:#FF4D8D; --green:#00C853; --orange:#FF7A00;
   --shadow:0 10px 30px rgba(23,35,63,.12);
 }
@@ -23,7 +23,7 @@ a{color:inherit}
 button{font-family:inherit;cursor:pointer}
 .topbar{max-width:1120px;margin:0 auto;padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Fredoka";font-weight:700;font-size:22px;letter-spacing:-.02em}
-.logo-badge{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#FFD600;display:grid;place-items:center;font-size:24px}
+.logo-badge{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#FFD600;display:grid;place-items:center;font-size:24px}
 .pill{border:2px solid var(--navy);background:#fff;color:#17233F;border-radius:999px;padding:8px 14px;font-weight:900;font-size:13px}
 @media(prefers-color-scheme:dark){.pill{background:#0F172A;color:#fff;border-color:#fff}}
 .hero{max-width:1120px;margin:0 auto;padding:22px 18px 10px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center}
@@ -34,14 +34,11 @@ button{font-family:inherit;cursor:pointer}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .btn{border:none;border-radius:999px;padding:14px 20px;font-weight:900;font-size:15px;min-height:48px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn-primary{background:var(--coral);color:white;box-shadow:0 6px 0 #D63A20}
-.btn-secondary{background:white;color:#17233F;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
-.hero-card{background:var(--ink);color:white;border-radius:24px;padding:18px;position:relative;overflow:hidden}
-@media (prefers-color-scheme: dark){.hero-card{border:2px solid #3B4A6B}}
+.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);box-shadow:0 5px 0 var(--navy)}
+.hero-card{background:var(--navy);color:white;border-radius:24px;padding:18px;position:relative;overflow:hidden}
 .hero-card h3{font-family:"Fredoka";margin:0 0 4px;font-size:20px}
 .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.mini{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:12px;color:#fff}
-.mini span{font-weight:800}
-.mini small{color:rgba(255,255,255,.85);font-weight:700;font-size:12.5px}
+.mini{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px}
 .mini b{font-size:22px;display:block}
 .stats{max-width:1120px;margin:8px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center;box-shadow:var(--shadow)}
@@ -50,7 +47,7 @@ button{font-family:inherit;cursor:pointer}
 .filters{max-width:1120px;margin:22px auto 0;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:2px solid var(--navy);background:var(--card);padding:10px 16px;border-radius:999px;font-weight:900;min-height:42px}
-.chip.active{background:var(--ink);color:#FFD600}
+.chip.active{background:var(--navy);color:#FFD600}
 .search{flex:1;min-width:200px;max-width:320px}
 .search input{width:100%;padding:12px 16px;border-radius:999px;border:2px solid var(--navy);font-weight:700;font-family:inherit;background:var(--card);color:var(--navy);min-height:44px}
 .grid{max-width:1120px;margin:16px auto 0;padding:0 18px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -62,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
 .card-body h3{font-family:"Fredoka";font-size:22px;margin:0;line-height:1}
 .card-body p{margin:0;color:var(--muted);line-height:1.5;font-weight:700;font-size:14.5px;flex:1}
 .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:900}
-.meta span{background:#FFF3E0;color:#17233F !important;padding:6px 8px;border-radius:999px}
+.meta span{background:#FFF3E0;padding:6px 8px;border-radius:999px}
 .play-btn{margin-top:6px;width:100%;padding:13px;border-radius:14px;border:none;color:white;font-weight:900;font-size:15px;min-height:48px}
 .how{max-width:1120px;margin:18px auto;padding:0 18px}
 .how-inner{background:var(--card);border-radius:22px;padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;border:2px solid var(--line)}
@@ -75,7 +72,7 @@ button{font-family:inherit;cursor:pointer}
 .game-head{padding:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px dashed var(--line)}
 .game-head h2{font-family:"Fredoka";margin:0;font-size:28px;line-height:1}
 .game-head p{margin:4px 0 0;color:var(--muted);font-weight:700}
-.back-btn{background:var(--ink);color:white;border:none;padding:11px 16px;border-radius:999px;font-weight:900;min-height:44px}
+.back-btn{background:var(--navy);color:white;border:none;padding:11px 16px;border-radius:999px;font-weight:900;min-height:44px}
 .game-body{padding:20px}
 .hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .hud span{flex:1;text-align:center;background:#FFF8E1;color:#17233F;border-radius:12px;padding:10px;font-weight:900;border:1.5px solid #FFE082}
@@ -84,15 +81,15 @@ button{font-family:inherit;cursor:pointer}
 @media(prefers-color-scheme:dark){.qbox{background:#0F172A;border-color:#334155}}
 .qbox h3{font-family:"Fredoka";font-size:24px;margin:6px 0}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.opt{padding:16px;border-radius:14px;border:2px solid var(--ink);background:white;color:#17233F;font-weight:900;font-size:16px;min-height:52px}
+.opt{padding:16px;border-radius:14px;border:2px solid var(--navy);background:white;color:#17233F;font-weight:900;font-size:16px;min-height:52px}
 .opt.correct{background:#00C853;color:white;border-color:#00C853}
 .opt.wrong{background:#FF5A3C;color:white;border-color:#FF5A3C}
 .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.mem-card{aspect-ratio:1;border-radius:16px;border:none;font-size:32px;background:var(--ink);color:white;display:grid;place-items:center;min-height:64px}
+.mem-card{aspect-ratio:1;border-radius:16px;border:none;font-size:32px;background:var(--navy);color:white;display:grid;place-items:center;min-height:64px}
 .mem-card.flipped{background:#FFECB3;color:#17233F;border:2px solid #FFB300}
 .mem-card.matched{background:#C8E6C9;color:#17233F;opacity:.9}
 .input-row{display:flex;gap:8px;margin-top:12px}
-.input-row input{flex:1;padding:14px;border-radius:12px;border:2px solid var(--ink);font-weight:800;font-family:inherit;font-size:16px;background:white;color:#17233F}
+.input-row input{flex:1;padding:14px;border-radius:12px;border:2px solid var(--navy);font-weight:800;font-family:inherit;font-size:16px;background:white;color:#17233F}
 .odd-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .odd-cell{aspect-ratio:1;border-radius:12px;border:2px solid #FFE082;background:white;font-size:28px;display:grid;place-items:center;cursor:pointer;min-height:48px}
 .result{text-align:center;padding:10px}
