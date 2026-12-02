@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Snake | Oops Zone</title><style>
+:root{color-scheme:dark;--bg:#080910;--panel:#131624;--line:#2a3045;--purple:#a56bff;--blue:#43cfff;--lime:#c8ff55;--text:#f5f6ff;--muted:#a6aec2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -20%,#29204a 0,transparent 45%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:20px}
+.wrap{width:min(760px,100%);background:rgba(15,18,31,.94);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0008}
+.brand{font-size:12px;letter-spacing:3px;color:var(--lime);font-weight:900}.brand b{color:var(--purple)}
+h1{font-size:clamp(25px,5vw,38px);margin:8px 0 4px;letter-spacing:-1.5px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.stat{background:#0b0e18;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--muted);font-size:12px}.stat strong{color:var(--lime);font-size:16px;margin-left:5px}
+button{border:0;border-radius:11px;background:var(--lime);color:#10130a;padding:11px 16px;font-weight:900;cursor:pointer}button.secondary{background:#252a3d;color:#f5f6ff;border:1px solid #3a4159}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+canvas{display:block;max-width:100%;height:auto;margin:12px auto;border:1px solid var(--line);border-radius:14px;background:#070a12;touch-action:none}
+.note{font-size:11px;color:var(--muted);line-height:1.6;text-align:center;margin-top:12px}
+a{color:var(--blue)}
+</style></head>
+<body><main class="wrap"><div class="brand">✦ OOPS <b>ZONE</b> / ARCADE</div><h1>Neon Snake</h1><p class="sub">Eat the glowing dots. Don't hit the walls or yourself.</p>
+<div class="row"><div class="stat">SCORE <strong id="score">0</strong></div><div class="stat">BEST <strong id="best">0</strong></div><button id="start">Start / Restart</button></div>
+<canvas id="game" width="480" height="480" aria-label="Snake game board"></canvas>
+<div class="row" style="justify-content:center"><button class="secondary" data-dir="up">▲</button></div>
+<div class="row" style="justify-content:center"><button class="secondary" data-dir="left">◀</button><button class="secondary" data-dir="down">▼</button><button class="secondary" data-dir="right">▶</button></div>
+<p class="note">Use arrow keys or WASD. On phones, use the direction buttons. Tap Start to play.</p></main>
+<script>
+const c=document.getElementById('game'),x=c.getContext('2d'),N=24,S=20;
+let snake,dir,next,food,score,timer,alive=false;
+const bestEl=document.getElementById('best');let best=+(localStorage.ozSnakeBest||0);bestEl.textContent=best;
+function reset(){clearInterval(timer);snake=[{x:11,y:12},{x:10,y:12},{x:9,y:12}];dir={x:1,y:0};next=dir;score=0;alive=true;food=spawn();draw();document.getElementById('score').textContent=0;timer=setInterval(step,115)}
+function spawn(){let p;do{p={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}while(snake.some(a=>a.x===p.x&&a.y===p.y));return p}
+function step(){dir=next;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some((a,i)=>i<snake.length-1&&a.x===h.x&&a.y===h.y)){alive=false;clearInterval(timer);draw();x.fillStyle='#fff';x.font='bold 27px system-ui';x.textAlign='center';x.fillText('GAME OVER',240,235);x.font='14px system-ui';x.fillStyle='#c8ff55';x.fillText('Press Start to try again',240,263);return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('score').textContent=score;if(score>best){best=score;localStorage.ozSnakeBest=best;bestEl.textContent=best}food=spawn()}else snake.pop();draw()}
+function draw(){x.fillStyle='#080b14';x.fillRect(0,0,480,480);x.strokeStyle='#151b2a';for(let i=0;i<=N;i++){x.beginPath();x.moveTo(i*S,0);x.lineTo(i*S,480);x.stroke();x.beginPath();x.moveTo(0,i*S);x.lineTo(480,i*S);x.stroke()}x.fillStyle='#ff5f9e';x.shadowColor='#ff5f9e';x.shadowBlur=16;x.beginPath();x.arc(food.x*S+10,food.y*S+10,7,0,Math.PI*2);x.fill();x.shadowBlur=0;snake.forEach((p,i)=>{x.fillStyle=i?'#7850d8':'#c8ff55';x.shadowColor=x.fillStyle;x.shadowBlur=i?5:13;x.beginPath();x.roundRect(p.x*S+2,p.y*S+2,16,16,5);x.fill()});x.shadowBlur=0}
+function change(d){if(d.x!==-dir.x||d.y!==-dir.y)next=d}
+document.addEventListener('keydown',e=>{let m={ArrowUp:{x:0,y:-1},w:{x:0,y:-1},ArrowDown:{x:0,y:1},s:{x:0,y:1},ArrowLeft:{x:-1,y:0},a:{x:-1,y:0},ArrowRight:{x:1,y:0},d:{x:1,y:0}};if(m[e.key]){e.preventDefault();change(m[e.key])}});
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>change(({up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}})[b.dataset.dir]));
+document.getElementById('start').onclick=reset;draw();
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tic Tac Toe | Oops Zone</title><style>
+:root{color-scheme:dark;--bg:#080910;--panel:#131624;--line:#2a3045;--purple:#a56bff;--blue:#43cfff;--lime:#c8ff55;--text:#f5f6ff;--muted:#a6aec2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -20%,#29204a 0,transparent 45%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:20px}
+.wrap{width:min(760px,100%);background:rgba(15,18,31,.94);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0008}
+.brand{font-size:12px;letter-spacing:3px;color:var(--lime);font-weight:900}.brand b{color:var(--purple)}
+h1{font-size:clamp(25px,5vw,38px);margin:8px 0 4px;letter-spacing:-1.5px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.stat{background:#0b0e18;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--muted);font-size:12px}.stat strong{color:var(--lime);font-size:16px;margin-left:5px}
+button{border:0;border-radius:11px;background:var(--lime);color:#10130a;padding:11px 16px;font-weight:900;cursor:pointer}button.secondary{background:#252a3d;color:#f5f6ff;border:1px solid #3a4159}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+canvas{display:block;max-width:100%;height:auto;margin:12px auto;border:1px solid var(--line);border-radius:14px;background:#070a12;touch-action:none}
+.note{font-size:11px;color:var(--muted);line-height:1.6;text-align:center;margin-top:12px}
+a{color:var(--blue)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(420px,100%);margin:18px auto}.cell{aspect-ratio:1;background:#090d18;border:1px solid #343b55;border-radius:16px;color:var(--purple);font-size:clamp(40px,10vw,70px);font-weight:900}.cell:nth-child(2n){color:var(--blue)}.cell:disabled{cursor:default;opacity:1}.cell.win{background:#29321b;border-color:var(--lime)}</style></head>
+<body><main class="wrap"><div class="brand">✦ OOPS <b>ZONE</b> / ARCADE</div><h1>Tic Tac Toe</h1><p class="sub">A quick head-to-head classic. X goes first.</p>
+<div class="row"><div class="stat" id="status">YOUR TURN · X</div><div class="stat">X <strong id="xs">0</strong> &nbsp; O <strong id="os">0</strong> &nbsp; TIES <strong id="ts">0</strong></div><button id="reset">New round</button></div>
+<div id="board" class="board" role="group" aria-label="Tic Tac Toe board"></div><p class="note">Two players share the same device. Tap a square to place your mark.</p></main>
+<script>
+const board=document.getElementById('board'),status=document.getElementById('status');let cells=Array(9).fill(''),turn='X',done=false,scores={X:0,O:0,T:0};
+for(let i=0;i<9;i++){let b=document.createElement('button');b.className='cell';b.setAttribute('aria-label','Square '+(i+1));b.onclick=()=>play(i);board.appendChild(b)}
+function play(i){if(done||cells[i])return;cells[i]=turn;render();let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],line=wins.find(a=>a.every(n=>cells[n]===turn));if(line){done=true;scores[turn]++;line.forEach(n=>board.children[n].classList.add('win'));status.textContent=turn+' WINS!';}else if(cells.every(Boolean)){done=true;scores.T++;status.textContent="IT'S A TIE!";}else{turn=turn==='X'?'O':'X';status.textContent=turn+"'S TURN"}document.getElementById('xs').textContent=scores.X;document.getElementById('os').textContent=scores.O;document.getElementById('ts').textContent=scores.T}
+function render(){cells.forEach((v,i)=>{board.children[i].textContent=v;board.children[i].disabled=!!v||done})}
+function reset(){cells.fill('');turn='X';done=false;status.textContent='YOUR TURN · X';[...board.children].forEach(b=>{b.classList.remove('win');b.disabled=false;b.textContent=''})}
+document.getElementById('reset').onclick=reset;reset();
+</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Breakout | Oops Zone</title><style>
+:root{color-scheme:dark;--bg:#080910;--panel:#131624;--line:#2a3045;--purple:#a56bff;--blue:#43cfff;--lime:#c8ff55;--text:#f5f6ff;--muted:#a6aec2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -20%,#29204a 0,transparent 45%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:20px}
+.wrap{width:min(760px,100%);background:rgba(15,18,31,.94);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0008}
+.brand{font-size:12px;letter-spacing:3px;color:var(--lime);font-weight:900}.brand b{color:var(--purple)}
+h1{font-size:clamp(25px,5vw,38px);margin:8px 0 4px;letter-spacing:-1.5px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.stat{background:#0b0e18;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--muted);font-size:12px}.stat strong{color:var(--lime);font-size:16px;margin-left:5px}
+button{border:0;border-radius:11px;background:var(--lime);color:#10130a;padding:11px 16px;font-weight:900;cursor:pointer}button.secondary{background:#252a3d;color:#f5f6ff;border:1px solid #3a4159}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+canvas{display:block;max-width:100%;height:auto;margin:12px auto;border:1px solid var(--line);border-radius:14px;background:#070a12;touch-action:none}
+.note{font-size:11px;color:var(--muted);line-height:1.6;text-align:center;margin-top:12px}
+a{color:var(--blue)}
+</style></head>
+<body><main class="wrap"><div class="brand">✦ OOPS <b>ZONE</b> / ARCADE</div><h1>Neon Breakout</h1><p class="sub">Bounce the ball, smash the bricks, and keep it in play.</p>
+<div class="row"><div class="stat">SCORE <strong id="score">0</strong></div><div class="stat">LIVES <strong id="lives">3</strong></div><button id="start">Start / Restart</button></div>
+<canvas id="game" width="600" height="420" aria-label="Breakout game"></canvas><p class="note">Move with ← → or A / D. On touch screens, drag your finger across the game area.</p></main>
+<script>
+const c=document.getElementById('game'),ctx=c.getContext('2d');let paddle,ball,bricks,score,lives,running=false,raf;
+function reset(){cancelAnimationFrame(raf);score=0;lives=3;paddle={x:250,y:390,w:100,h:12};ball={x:300,y:365,dx:3,dy:-3,r:7};bricks=[];for(let r=0;r<5;r++)for(let col=0;col<9;col++)bricks.push({x:22+col*62,y:35+r*27,w:52,h:16,on:true,color:['#a56bff','#43cfff','#c8ff55','#ff8ac2','#ffad5c'][r]});running=true;updateStats();loop()}
+function updateStats(){document.getElementById('score').textContent=score;document.getElementById('lives').textContent=lives}
+function draw(){ctx.fillStyle='#080b14';ctx.fillRect(0,0,600,420);bricks.forEach(b=>{if(b.on){ctx.shadowColor=b.color;ctx.shadowBlur=10;ctx.fillStyle=b.color;ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,5);ctx.fill()}});ctx.shadowBlur=0;ctx.fillStyle='#c8ff55';ctx.shadowColor='#c8ff55';ctx.shadowBlur=14;ctx.beginPath();ctx.roundRect(paddle.x,paddle.y,paddle.w,paddle.h,7);ctx.fill();ctx.fillStyle='#43cfff';ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
+function loop(){if(!running)return;ball.x+=ball.dx;ball.y+=ball.dy;if(ball.x<ball.r||ball.x>600-ball.r)ball.dx*=-1;if(ball.y<ball.r)ball.dy*=-1;if(ball.y+ball.r>=paddle.y&&ball.y<paddle.y+paddle.h&&ball.x>paddle.x&&ball.x<paddle.x+paddle.w){ball.dy=-Math.abs(ball.dy);ball.dx=((ball.x-(paddle.x+paddle.w/2))/(paddle.w/2))*4}
+for(let b of bricks){if(b.on&&ball.x>b.x&&ball.x<b.x+b.w&&ball.y-ball.r<b.y+b.h&&ball.y+ball.r>b.y){b.on=false;ball.dy*=-1;score+=10;updateStats();break}}
+if(ball.y>420){lives--;updateStats();if(lives<=0){running=false;draw();ctx.fillStyle='white';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('GAME OVER',300,225);return}ball={x:300,y:365,dx:3,dy:-3}}
+if(bricks.every(b=>!b.on)){running=false;draw();ctx.fillStyle='#c8ff55';ctx.font='bold 26px system-ui';ctx.textAlign='center';ctx.fillText('YOU CLEARED THE ZONE!',300,225);return}draw();raf=requestAnimationFrame(loop)}
+function move(x){paddle.x=Math.max(0,Math.min(600-paddle.w,x-paddle.w/2))}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')paddle.x=Math.max(0,paddle.x-28);if(e.key==='ArrowRight'||e.key==='d')paddle.x=Math.min(600-paddle.w,paddle.x+28)});
+c.addEventListener('pointermove',e=>{let r=c.getBoundingClientRect();move((e.clientX-r.left)*600/r.width)});document.getElementById('start').onclick=reset;draw();
+</script></body></html>

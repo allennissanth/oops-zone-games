@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2048 | Oops Zone</title><style>
+:root{color-scheme:dark;--bg:#080910;--panel:#131624;--line:#2a3045;--purple:#a56bff;--blue:#43cfff;--lime:#c8ff55;--text:#f5f6ff;--muted:#a6aec2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -20%,#29204a 0,transparent 45%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:20px}
+.wrap{width:min(760px,100%);background:rgba(15,18,31,.94);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0008}
+.brand{font-size:12px;letter-spacing:3px;color:var(--lime);font-weight:900}.brand b{color:var(--purple)}
+h1{font-size:clamp(25px,5vw,38px);margin:8px 0 4px;letter-spacing:-1.5px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.stat{background:#0b0e18;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--muted);font-size:12px}.stat strong{color:var(--lime);font-size:16px;margin-left:5px}
+button{border:0;border-radius:11px;background:var(--lime);color:#10130a;padding:11px 16px;font-weight:900;cursor:pointer}button.secondary{background:#252a3d;color:#f5f6ff;border:1px solid #3a4159}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+canvas{display:block;max-width:100%;height:auto;margin:12px auto;border:1px solid var(--line);border-radius:14px;background:#070a12;touch-action:none}
+.note{font-size:11px;color:var(--muted);line-height:1.6;text-align:center;margin-top:12px}
+a{color:var(--blue)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:min(440px,100%);margin:15px auto;padding:10px;background:#080b14;border:1px solid var(--line);border-radius:16px}.tile{aspect-ratio:1;border-radius:10px;background:#202538;display:grid;place-items:center;font-size:clamp(19px,5vw,32px);font-weight:900;color:#fff}.v2{background:#534477}.v4{background:#36536e}.v8{background:#7d4a9d}.v16{background:#a64d78}.v32{background:#b75b42}.v64{background:#c07832}.v128,.v256,.v512,.v1024,.v2048{background:#b5db4a;color:#151a0c}</style></head>
+<body><main class="wrap"><div class="brand">✦ OOPS <b>ZONE</b> / ARCADE</div><h1>2048</h1><p class="sub">Slide the tiles. Combine matching numbers. Can you reach 2048?</p>
+<div class="row"><div class="stat">SCORE <strong id="score">0</strong></div><div class="stat">BEST <strong id="best">0</strong></div><button id="new">New game</button></div>
+<div id="grid" class="tiles" aria-label="2048 board"></div><div class="row" style="justify-content:center"><button class="secondary" data-m="up">▲</button></div><div class="row" style="justify-content:center"><button class="secondary" data-m="left">◀</button><button class="secondary" data-m="down">▼</button><button class="secondary" data-m="right">▶</button></div><p class="note">Use arrow keys, WASD, or the buttons. Swipe support is enabled on touch screens.</p></main>
+<script>
+let g,score=0,best=+(localStorage.oz2048Best||0);const grid=document.getElementById('grid');document.getElementById('best').textContent=best;
+function empty(){let a=[];g.forEach((r,y)=>r.forEach((v,x)=>{if(!v)a.push([y,x])}));return a}
+function add(){let e=empty();if(e.length){let [y,x]=e[Math.floor(Math.random()*e.length)];g[y][x]=Math.random()<.9?2:4}}
+function init(){g=Array.from({length:4},()=>[0,0,0,0]);score=0;add();add();render()}
+function render(){grid.innerHTML='';g.flat().forEach(v=>{let d=document.createElement('div');d.className='tile '+(v?'v'+Math.min(v,2048):'');d.textContent=v||'';grid.appendChild(d)});document.getElementById('score').textContent=score;document.getElementById('best').textContent=best}
+function move(dir){let old=JSON.stringify(g),gain=0;for(let i=0;i<4;i++){let coords=Array.from({length:4},(_,j)=>dir==='left'?[i,j]:dir==='right'?[i,3-j]:dir==='up'?[j,i]:[3-j,i]);let vals=coords.map(([y,x])=>g[y][x]).filter(Boolean),out=[];for(let k=0;k<vals.length;k++){if(vals[k]===vals[k+1]){out.push(vals[k]*2);gain+=vals[k]*2;k++}else out.push(vals[k])}while(out.length<4)out.push(0);coords.forEach(([y,x],j)=>g[y][x]=out[j])}if(JSON.stringify(g)!==old){score+=gain;best=Math.max(best,score);localStorage.oz2048Best=best;add();render();if(!canMove())setTimeout(()=>alert('No moves left! Start a new game.'),100)}}
+function canMove(){if(empty().length)return true;for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x<3&&g[y][x]===g[y][x+1])||(y<3&&g[y][x]===g[y+1][x]))return true;return false}
+let keys={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};document.addEventListener('keydown',e=>{if(keys[e.key]){e.preventDefault();move(keys[e.key])}});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>move(b.dataset.m));document.getElementById('new').onclick=init;
+let sx,sy;grid.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});grid.addEventListener('touchend',e=>{if(sx==null)return;let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>25)move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));sx=sy=null},{passive:true});init();
+</script></body></html>

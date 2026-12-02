@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Match | Oops Zone</title><style>
+:root{color-scheme:dark;--bg:#080910;--panel:#131624;--line:#2a3045;--purple:#a56bff;--blue:#43cfff;--lime:#c8ff55;--text:#f5f6ff;--muted:#a6aec2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -20%,#29204a 0,transparent 45%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:20px}
+.wrap{width:min(760px,100%);background:rgba(15,18,31,.94);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0008}
+.brand{font-size:12px;letter-spacing:3px;color:var(--lime);font-weight:900}.brand b{color:var(--purple)}
+h1{font-size:clamp(25px,5vw,38px);margin:8px 0 4px;letter-spacing:-1.5px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.stat{background:#0b0e18;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--muted);font-size:12px}.stat strong{color:var(--lime);font-size:16px;margin-left:5px}
+button{border:0;border-radius:11px;background:var(--lime);color:#10130a;padding:11px 16px;font-weight:900;cursor:pointer}button.secondary{background:#252a3d;color:#f5f6ff;border:1px solid #3a4159}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+canvas{display:block;max-width:100%;height:auto;margin:12px auto;border:1px solid var(--line);border-radius:14px;background:#070a12;touch-action:none}
+.note{font-size:11px;color:var(--muted);line-height:1.6;text-align:center;margin-top:12px}
+a{color:var(--blue)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:18px auto}.card{aspect-ratio:1;background:linear-gradient(145deg,#272044,#111b2c);border:1px solid #3b4160;border-radius:14px;color:var(--lime);font-size:clamp(24px,6vw,42px);display:grid;place-items:center}.card.open,.card.matched{background:#172a2a;border-color:#8fbd45}.card.matched{opacity:.55}.card:disabled{cursor:default}</style></head>
+<body><main class="wrap"><div class="brand">✦ OOPS <b>ZONE</b> / ARCADE</div><h1>Memory Match</h1><p class="sub">Flip cards and find all eight matching pairs.</p>
+<div class="row"><div class="stat">MOVES <strong id="moves">0</strong></div><div class="stat">PAIRS <strong id="pairs">0 / 8</strong></div><button id="restart">Shuffle cards</button></div>
+<div id="grid" class="memory"></div><p class="note" id="message">Find the matching pairs. Fewer moves = a sharper memory!</p></main>
+<script>
+const icons=['🚀','👾','💎','🛸','🎧','🔥','⚡','🪐'];let deck=[],first=null,lock=false,moves=0,pairs=0;
+const grid=document.getElementById('grid');
+function setup(){deck=[...icons,...icons].sort(()=>Math.random()-.5);first=null;lock=false;moves=0;pairs=0;document.getElementById('moves').textContent=0;document.getElementById('pairs').textContent='0 / 8';document.getElementById('message').textContent='Find the matching pairs. Fewer moves = a sharper memory!';grid.innerHTML='';deck.forEach((v,i)=>{let b=document.createElement('button');b.className='card';b.textContent='?';b.setAttribute('aria-label','Hidden card');b.onclick=()=>flip(i,b);grid.appendChild(b)})}
+function flip(i,b){if(lock||b.classList.contains('open')||b.classList.contains('matched'))return;b.textContent=deck[i];b.classList.add('open');b.setAttribute('aria-label',deck[i]);if(first===null){first={i,b};return}moves++;document.getElementById('moves').textContent=moves;if(deck[first.i]===deck[i]){first.b.classList.add('matched');b.classList.add('matched');first.b.disabled=b.disabled=true;pairs++;document.getElementById('pairs').textContent=pairs+' / 8';first=null;if(pairs===8)document.getElementById('message').textContent='🎉 You cleared the board in '+moves+' moves!'}else{lock=true;let old=first;first=null;setTimeout(()=>{old.b.textContent='?';b.textContent='?';old.b.classList.remove('open');b.classList.remove('open');old.b.setAttribute('aria-label','Hidden card');b.setAttribute('aria-label','Hidden card');lock=false},750)}}
+document.getElementById('restart').onclick=setup;setup();
+</script></body></html>
