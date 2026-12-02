@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Games Hub — Fun Games for Everyone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6C8; --bg2:#FFE98A; --card:#FFFFFF; --navy:#17233F; --muted:#5B6B8A; --line:#FFE082;
+  --coral:#FF5A3C; --teal:#00BFA6; --blue:#2979FF; --yellow:#FFB300; --pink:#FF4D8D; --green:#00C853; --orange:#FF7A00;
+  --shadow:0 10px 30px rgba(23,35,63,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0F172A; --bg2:#1E293B; --card:#1E293B; --navy:#F8FAFC; --muted:#CBD5E1; --line:#334155; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--navy)}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.topbar{max-width:1120px;margin:0 auto;padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Fredoka";font-weight:700;font-size:22px;letter-spacing:-.02em}
+.logo-badge{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#FFD600;display:grid;place-items:center;font-size:24px}
+.pill{border:2px solid var(--navy);background:#fff;color:#17233F;border-radius:999px;padding:8px 14px;font-weight:900;font-size:13px}
+@media(prefers-color-scheme:dark){.pill{background:#0F172A;color:#fff;border-color:#fff}}
+.hero{max-width:1120px;margin:0 auto;padding:22px 18px 10px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center}
+.hero h1{font-family:"Fredoka";font-size:clamp(42px,7vw,72px);line-height:.9;letter-spacing:-.03em;margin:6px 0 12px}
+.hero h1 span{color:var(--coral)}
+.hero p{font-size:18px;line-height:1.5;color:var(--muted);font-weight:700;max-width:560px;margin:0}
+.eyebrow{display:inline-flex;background:#17233F;color:#FFD600;padding:7px 12px;border-radius:999px;font-size:12px;letter-spacing:.12em;font-weight:900;text-transform:uppercase}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:none;border-radius:999px;padding:14px 20px;font-weight:900;font-size:15px;min-height:48px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-primary{background:var(--coral);color:white;box-shadow:0 6px 0 #D63A20}
+.btn-secondary{background:white;color:var(--navy);border:2px solid var(--navy);box-shadow:0 5px 0 var(--navy)}
+.hero-card{background:var(--navy);color:white;border-radius:24px;padding:18px;position:relative;overflow:hidden}
+.hero-card h3{font-family:"Fredoka";margin:0 0 4px;font-size:20px}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mini{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px}
+.mini b{font-size:22px;display:block}
+.stats{max-width:1120px;margin:8px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.stat b{font-family:"Fredoka";font-size:22px;display:block}
+.stat span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:900}
+.filters{max-width:1120px;margin:22px auto 0;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--navy);background:var(--card);padding:10px 16px;border-radius:999px;font-weight:900;min-height:42px}
+.chip.active{background:var(--navy);color:#FFD600}
+.search{flex:1;min-width:200px;max-width:320px}
+.search input{width:100%;padding:12px 16px;border-radius:999px;border:2px solid var(--navy);font-weight:700;font-family:inherit;background:var(--card);color:var(--navy);min-height:44px}
+.grid{max-width:1120px;margin:16px auto 0;padding:0 18px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.game-card{background:var(--card);border-radius:22px;overflow:hidden;border:2px solid rgba(0,0,0,.06);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.thumb small{position:absolute;top:12px;left:12px;background:white;color:#17233F;padding:6px 10px;border-radius:999px;font-size:11px !important;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.thumb .age{position:absolute;top:12px;left:auto;right:12px;background:#17233F;color:#FFD600;padding:6px 10px;border-radius:999px;font-size:11px !important;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-family:"Fredoka";font-size:22px;margin:0;line-height:1}
+.card-body p{margin:0;color:var(--muted);line-height:1.5;font-weight:700;font-size:14.5px;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:900}
+.meta span{background:#FFF3E0;padding:6px 8px;border-radius:999px}
+.play-btn{margin-top:6px;width:100%;padding:13px;border-radius:14px;border:none;color:white;font-weight:900;font-size:15px;min-height:48px}
+.how{max-width:1120px;margin:18px auto;padding:0 18px}
+.how-inner{background:var(--card);border-radius:22px;padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;border:2px solid var(--line)}
+.how-inner div b{font-family:"Fredoka";font-size:17px}
+.how-inner p{color:var(--muted);font-weight:700;line-height:1.5;margin:6px 0 0;font-size:14px}
+.footer{max-width:1120px;margin:0 auto;padding:18px;text-align:center;color:var(--muted);font-weight:700;font-size:13px}
+/* Game view */
+#gameView{display:none;max-width:860px;margin:0 auto;padding:18px}
+.game-shell{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:2px solid var(--line)}
+.game-head{padding:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px dashed var(--line)}
+.game-head h2{font-family:"Fredoka";margin:0;font-size:28px;line-height:1}
+.game-head p{margin:4px 0 0;color:var(--muted);font-weight:700}
+.back-btn{background:var(--navy);color:white;border:none;padding:11px 16px;border-radius:999px;font-weight:900;min-height:44px}
+.game-body{padding:20px}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.hud span{flex:1;text-align:center;background:#FFF8E1;color:#17233F;border-radius:12px;padding:10px;font-weight:900;border:1.5px solid #FFE082}
+@media(prefers-color-scheme:dark){.hud span{background:#0F172A;color:#fff;border-color:#334155}}
+.qbox{background:#FFF8E1;border:2px solid #FFE082;border-radius:18px;padding:18px;text-align:center}
+@media(prefers-color-scheme:dark){.qbox{background:#0F172A;border-color:#334155}}
+.qbox h3{font-family:"Fredoka";font-size:24px;margin:6px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{padding:16px;border-radius:14px;border:2px solid var(--navy);background:white;color:#17233F;font-weight:900;font-size:16px;min-height:52px}
+.opt.correct{background:#00C853;color:white;border-color:#00C853}
+.opt.wrong{background:#FF5A3C;color:white;border-color:#FF5A3C}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mem-card{aspect-ratio:1;border-radius:16px;border:none;font-size:32px;background:var(--navy);color:white;display:grid;place-items:center;min-height:64px}
+.mem-card.flipped{background:#FFECB3;color:#17233F;border:2px solid #FFB300}
+.mem-card.matched{background:#C8E6C9;color:#17233F;opacity:.9}
+.input-row{display:flex;gap:8px;margin-top:12px}
+.input-row input{flex:1;padding:14px;border-radius:12px;border:2px solid var(--navy);font-weight:800;font-family:inherit;font-size:16px;background:white;color:#17233F}
+.odd-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.odd-cell{aspect-ratio:1;border-radius:12px;border:2px solid #FFE082;background:white;font-size:28px;display:grid;place-items:center;cursor:pointer;min-height:48px}
+.result{text-align:center;padding:10px}
+.result .big{font-size:52px}
+.result h3{font-family:"Fredoka";font-size:28px;margin:6px 0}
+.progress{height:10px;background:#FFE082;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--coral);transition:width .3s}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.how-inner{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.odd-grid{grid-template-columns:repeat(4,1fr)}.topbar{padding-top:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo"><span class="logo-badge">🎮</span> Games Hub</div>
+  <span class="pill">For Kids to Grandparents • Free to Play</span>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">✦ One hub • All your games</span>
+    <h1>Play, think<br>&amp; have fun — <span>all in one place.</span></h1>
+    <p>Welcome to your Games Hub for the blog! Brain puzzles, memory, words, maths and spot-the-difference — colourful, quick to play, and made for the whole family.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="openGame('brain')">▶ Play Brain Puzzles</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('allGames').scrollIntoView({behavior:'smooth'})">Browse All Games ↓</button>
+    </div>
+    <p style="font-size:13px;margin-top:12px">⭐ No sign-up • Works on phone &amp; computer • New game every tap with Play Again</p>
+  </div>
+  <div class="hero-card">
+    <h3>🏆 Today’s Challenge</h3>
+    <p style="opacity:.85;font-weight:700;margin:0">Can you beat all 6 games?</p>
+    <div class="mini-grid">
+      <div class="mini"><span>🧩 Brain Puzzles</span><b>10 Qs</b><small>20 sec each</small></div>
+      <div class="mini"><span>🧠 Memory</span><b>8 Pairs</b><small>Find them all</small></div>
+      <div class="mini"><span>⚡ Quick Maths</span><b>60 Sec</b><small>How many can you do?</small></div>
+      <div class="mini"><span>🔤 Word Scramble</span><b>10 Words</b><small>Unscramble &amp; win</small></div>
+      <div class="mini"><span>👀 Odd One Out</span><b>10 Rounds</b><small>Spot the different one</small></div>
+      <div class="mini"><span>🔢 What’s Next?</span><b>10 Patterns</b><small>Find the missing number</small></div>
+    </div>
+    <button onclick="openGame('brain')" style="margin-top:14px;width:100%;background:#FFD600;color:#17233F;border:none;padding:13px;border-radius:12px;font-weight:900;min-height:48px">Start Today’s Challenge →</button>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><b>6 Games</b><span>In this hub</span></div>
+  <div class="stat"><b>3 Levels</b><span>Easy • Med • Hard</span></div>
+  <div class="stat"><b>1–4 Min</b><span>Per game</span></div>
+  <div class="stat"><b>All Ages</b><span>Kids to elders</span></div>
+</div>
+
+<div class="filters" id="allGames">
+  <div class="chips" id="chips">
+    <button class="chip active" data-filter="all">All Games</button>
+    <button class="chip" data-filter="brain">🧠 Brain</button>
+    <button class="chip" data-filter="numbers">🔢 Numbers</button>
+    <button class="chip" data-filter="words">🔤 Words</button>
+    <button class="chip" data-filter="fun">🎯 Quick Fun</button>
+  </div>
+  <label class="search"><input id="searchInput" placeholder="Search games… e.g. memory, maths"></label>
+</div>
+
+<main class="grid" id="gameGrid">
+  <!-- Cards injected pattern kept in HTML for SEO / no-JS -->
+  <article class="game-card" data-cat="brain" data-title="brain puzzle challenge">
+    <div class="thumb" style="background:#FFE082"><small>⭐ Most Popular</small><span class="age">All Ages</span>🧩</div>
+    <div class="card-body"><h3>Brain Puzzle Challenge</h3><p>Your favourite! 10 timed puzzles — How many 9s?, sequences, riddles, triangles &amp; logic. Speed + streak bonuses.</p><div class="meta"><span>⏱ 3–4 min</span><span>📈 Easy–Hard</span><span>🏆 Score &amp; Grade</span></div><button class="play-btn" style="background:#FF5A3C" onclick="openGame('brain')">▶ Play Now</button></div>
+  </article>
+
+  <article class="game-card" data-cat="fun brain" data-title="memory match">
+    <div class="thumb" style="background:#B2DFDB"><small>New</small><span class="age">Age 4+</span>🃏</div>
+    <div class="card-body"><h3>Memory Match</h3><p>Flip the cards and find all 8 matching pairs. Fewer moves = higher score. Great for kids and grandparents alike.</p><div class="meta"><span>⏱ 2–3 min</span><span>🧠 Memory</span><span>⭐ Beat your best</span></div><button class="play-btn" style="background:#00BFA6" onclick="openGame('memory')">▶ Play Now</button></div>
+  </article>
+
+  <article class="game-card" data-cat="words" data-title="word scramble">
+    <div class="thumb" style="background:#F8BBD0"><small>Words</small><span class="age">Age 7+</span>🔤</div>
+    <div class="card-body"><h3>Word Scramble</h3><p>Letters are all mixed up! Use the hint, unscramble 10 words, and see how many you can get without help.</p><div class="meta"><span>⏱ 3 min</span><span>💡 Hints included</span><span>🔤 Vocabulary</span></div><button class="play-btn" style="background:#FF4D8D" onclick="openGame('word')">▶ Play Now</button></div>
+  </article>
+
+  <article class="game-card" data-cat="numbers" data-title="quick maths sprint">
+    <div class="thumb" style="background:#BBDEFB"><small>60 Seconds</small><span class="age">Age 6+</span>⚡</div>
+    <div class="card-body"><h3>Quick Maths Sprint</h3><p>How many sums can you solve in 60 seconds? Add, subtract and multiply — faster answers earn more points.</p><div class="meta"><span>⏱ 60 sec</span><span>➕ ➖ ✖️</span><span>🔥 Streak bonus</span></div><button class="play-btn" style="background:#2979FF" onclick="openGame('maths')">▶ Play Now</button></div>
+  </article>
+
+  <article class="game-card" data-cat="fun brain" data-title="odd one out spot difference">
+    <div class="thumb" style="background:#FFE0B2"><small>Spot It!</small><span class="age">Age 4+</span>👀</div>
+    <div class="card-body"><h3>Odd One Out</h3><p>One of these is not like the others! Find the different emoji in each round — it gets trickier every level.</p><div class="meta"><span>⏱ 2 min</span><span>👀 10 Rounds</span><span>🎯 Sharp eyes</span></div><button class="play-btn" style="background:#FF7A00" onclick="openGame('odd')">▶ Play Now</button></div>
+  </article>
+
+  <article class="game-card" data-cat="numbers brain" data-title="number sequence pattern">
+    <div class="thumb" style="background:#C8E6C9"><small>Patterns</small><span class="age">Age 8+</span>🔢</div>
+    <div class="card-body"><h3>What Comes Next?</h3><p>Spot the pattern and find the missing number. From easy counting to clever tricks — can you get 10/10?</p><div class="meta"><span>⏱ 3 min</span><span>🧩 Patterns</span><span>🏆 10 Puzzles</span></div><button class="play-btn" style="background:#00C853" onclick="openGame('sequence')">▶ Play Now</button></div>
+  </article>
+</main>
+
+<section class="how">
+  <div class="how-inner">
+    <div><b>1. Pick a game 🎮</b><p>Tap any card above. No download, no sign-up — it starts right here on the page.</p></div>
+    <div><b>2. Play &amp; score 🏆</b><p>Every game gives you a score at the end. Try to beat it, or challenge family in the comments!</p></div>
+    <div><b>3. Share your score 💬</b><p>Finished? Drop your score in the blog comments — e.g. “I got 850 in Brain Puzzles!”</p></div>
+  </div>
+</section>
+
+<p class="footer">Games Hub • Made for Moriah’s blog — Brain Puzzles &amp; family fun • Play again for a fresh set every time</p>
+
+<!-- GAME VIEW -->
+<section id="gameView">
+  <div class="game-shell">
+    <div class="game-head">
+      <div><h2 id="gameTitle">Game</h2><p id="gameSub">Have fun!</p></div>
+      <button class="back-btn" onclick="closeGame()">← All Games</button>
+    </div>
+    <div class="game-body" id="gameBody"></div>
+  </div>
+</section>
+
+<script>
+// Filters
+var chips=document.querySelectorAll('.chip');
+chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('active')});c.classList.add('active');filterGames();})});
+document.getElementById('searchInput').addEventListener('input',filterGames);
+function filterGames(){
+  var f=document.querySelector('.chip.active').dataset.filter;
+  var q=document.getElementById('searchInput').value.toLowerCase().trim();
+  document.querySelectorAll('.game-card').forEach(function(card){
+    var okCat=(f==='all'||card.dataset.cat.includes(f));
+    var okQ=(!q||card.dataset.title.includes(q));
+    card.style.display=(okCat&&okQ)?'flex':'none';
+  });
+}
+function openGame(id){
+  document.querySelector('.hero').style.display='none';
+  document.querySelector('.stats').style.display='none';
+  document.querySelector('.filters').style.display='none';
+  document.getElementById('gameGrid').style.display='none';
+  document.querySelector('.how').style.display='none';
+  document.getElementById('gameView').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='brain') startBrain();
+  if(id==='memory') startMemory();
+  if(id==='word') startWord();
+  if(id==='maths') startMaths();
+  if(id==='odd') startOdd();
+  if(id==='sequence') startSequence();
+}
+function closeGame(){
+  document.querySelector('.hero').style.display='grid';
+  document.querySelector('.stats').style.display='grid';
+  document.querySelector('.filters').style.display='flex';
+  document.getElementById('gameGrid').style.display='grid';
+  document.querySelector('.how').style.display='block';
+  document.getElementById('gameView').style.display='none';
+  if(window._timer) clearInterval(window._timer);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setHead(t,s){document.getElementById('gameTitle').textContent=t;document.getElementById('gameSub').textContent=s;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function resultHTML(emoji,title,score,line){
+  return '<div class="result"><div class="big">'+emoji+'</div><h3>'+title+'</h3><p style="font-size:28px;font-weight:900;margin:4px 0">Score: '+score+'</p><p style="color:var(--muted);font-weight:700">'+line+'</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn btn-primary" onclick="location.reload()">↻ Play Another Game</button><button class="btn btn-secondary" onclick="closeGame()">← Back to Hub</button></div><p style="margin-top:14px;font-weight:800">💬 Drop your score in the blog comments!</p></div>';
+}
+
+/* BRAIN PUZZLES */
+var brainPool=[
+ {q:"From 1 to 100, how many times does the digit 9 appear?",opts:["10","19","20","11"],a:2,ex:"9,19,29…89 (9) + 90–99 (11, 99 counts twice) = 20."},
+ {q:"What comes next? 2, 6, 12, 20, 30, ?",opts:["36","40","42","44"],a:2,ex:"Differences go 4,6,8,10,12 — so 30+12=42."},
+ {q:"A farmer has 17 sheep. All but 9 run away. How many are left?",opts:["8","9","17","0"],a:1,ex:"'All but 9' means 9 stayed!"},
+ {q:"Which is heavier: 1kg of steel or 1kg of feathers?",opts:["Steel","Feathers","Same weight","Can't tell"],a:2,ex:"Both are 1kg — same weight!"},
+ {q:"What has keys but can't open a lock?",opts:["A door","A piano","A map","A box"],a:1,ex:"A piano has keys!"},
+ {q:"How many months have 28 days?",opts:["1","2","11","All 12"],a:3,ex:"All 12 months have at least 28 days."},
+ {q:"What comes next? 1, 11, 21, 1211, ?",opts:["1111","312211","111111","1221"],a:1,ex:"Look-and-say: one 1, one 2, two 1s = 312211."},
+ {q:"If you have 3 apples and take away 2, how many do YOU have?",opts:["1","2","3","0"],a:1,ex:"You took 2 — so you have 2!"},
+ {q:"A triangle inside a triangle — a big triangle divided from the top corner to the base with 1 line down the middle and 1 line across. How many triangles point up in the classic puzzle?",opts:["4","8","12","6"],a:2,ex:"The Brain Puzzles classic answer is 12."},
+ {q:"What number is: double it, add 10, halve it, you get 8. What was it?",opts:["3","6","8","13"],a:0,ex:"Work backwards: 8×2=16, 16−10=6, 6÷2=3."},
+ {q:"Which cup fills first if all pipes are open except blocked ones are marked X — cup 4 at the bottom of an open chain 1→2→3→4?",opts:["Cup 1","Cup 2","Cup 3","Cup 4"],a:3,ex:"From your Reel: the only open path leads to Cup 4."},
+ {q:"What has a face and two hands but no arms or legs?",opts:["A clock","A doll","A robot","A mirror"],a:0,ex:"A clock!"}
+];
+function startBrain(){
+ setHead("🧩 Brain Puzzle Challenge","10 puzzles • 20 seconds each • Speed & streak bonuses");
+ var qs=shuffle(brainPool.slice()).slice(0,10); var idx=0,score=0,streak=0,best=0,timeLeft=20;
+ var body=document.getElementById('gameBody');
+ function render(){
+   if(idx>=qs.length){ body.innerHTML=resultHTML(score>=800?"🏆":"🎉", score>=800?"Puzzle Master!":score>=500?"Brain Star!":"Well Done!", score, "You finished 10 puzzles • Best streak: "+best+" • Play again for a fresh set!"); if(window._timer)clearInterval(window._timer); return;}
+   var item=qs[idx]; timeLeft=20;
+   body.innerHTML='<div class="hud"><span>Question '+(idx+1)+' / 10</span><span>⭐ Score: '+score+'</span><span>🔥 Streak: '+streak+'</span><span>⏱ <span id="t">'+timeLeft+'</span>s</span></div><div class="progress"><i style="width:'+((idx)/10*100)+'%"></i></div><div class="qbox" style="margin-top:12px"><small style="font-weight:900;letter-spacing:.08em">PUZZLE '+(idx+1)+'</small><h3>'+item.q+'</h3><div class="options">'+item.opts.map(function(o,i){return '<button class="opt" onclick="answerBrain('+i+')">'+o+'</button>'}).join('')+'</div><p id="fb" style="font-weight:800;min-height:24px;margin:12px 0 0"></p></div>';
+   if(window._timer)clearInterval(window._timer);
+   window._timer=setInterval(function(){timeLeft--; var el=document.getElementById('t'); if(el)el.textContent=timeLeft; if(timeLeft<=0){clearInterval(window._timer); streak=0; document.getElementById('fb').textContent='⏰ Time up! '+item.ex; setTimeout(function(){idx++;render();},1600);} },1000);
+   window.answerBrain=function(choice){
+     clearInterval(window._timer);
+     var btns=document.querySelectorAll('.opt'); btns.forEach(function(b,i){b.disabled=true; if(i===item.a)b.classList.add('correct'); if(i===choice&&choice!==item.a)b.classList.add('wrong');});
+     if(choice===item.a){ streak++; if(streak>best)best=streak; var pts=100+timeLeft*5+(streak>=3?30:0); score+=pts; document.getElementById('fb').textContent='✅ Correct! +'+pts+' — '+item.ex; }
+     else{ streak=0; document.getElementById('fb').textContent='❌ Not quite — '+item.ex; }
+     setTimeout(function(){idx++;render();},1800);
+   };
+ }
+ render();
+}
+/* MEMORY */
+function startMemory(){
+ setHead("🃏 Memory Match","Flip two cards — find all 8 pairs in as few moves as you can");
+ var emojis=["🍎","🐶","🌻","🚗","🍓","🐱","🌈","⚽"]; var deck=shuffle(emojis.concat(emojis)); var flipped=[],matched=0,moves=0,lock=false;
+ var body=document.getElementById('gameBody');
+ body.innerHTML='<div class="hud"><span>Moves: <b id="mv">0</b></span><span>Pairs: <b id="pr">0 / 8</b></span></div><div class="memory-grid">'+deck.map(function(e,i){return '<button class="mem-card" data-i="'+i+'" data-e="'+e+'">?</button>'}).join('')+'</div><p style="text-align:center;font-weight:700;color:var(--muted)">Tap a card to flip it</p>';
+ document.querySelectorAll('.mem-card').forEach(function(card){
+   card.addEventListener('click',function(){
+     if(lock||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+     card.classList.add('flipped'); card.textContent=card.dataset.e; flipped.push(card);
+     if(flipped.length===2){ moves++; document.getElementById('mv').textContent=moves;
+       if(flipped[0].dataset.e===flipped[1].dataset.e){ flipped.forEach(function(c){c.classList.add('matched')}); matched++; document.getElementById('pr').textContent=matched+' / 8'; flipped=[]; if(matched===8){ var sc=Math.max(200,1000-moves*25); setTimeout(function(){body.innerHTML=resultHTML("🏆","You Matched Them All!",sc,"Finished in "+moves+" moves. Fewer moves = higher score!");},600);} }
+       else{ lock=true; var a=flipped[0],b=flipped[1]; setTimeout(function(){a.classList.remove('flipped');b.classList.remove('flipped');a.textContent='?';b.textContent='?';flipped=[];lock=false;},800); }
+     }
+   });
+ });
+}
+/* WORD */
+var wordPool=[{w:"PUZZLE",h:"A game that makes you think"},{w:"BRAIN",h:"You think with it"},{w:"HAPPY",h:"Feeling joyful"},{w:"FAMILY",h:"People you love at home"},{w:"GARDEN",h:"Flowers grow here"},{w:"RAINBOW",h:"Colours in the sky after rain"},{w:"SCHOOL",h:"Where children learn"},{w:"FRIEND",h:"Someone you like and trust"},{w:"SUMMER",h:"Hot season"},{w:"CASTLE",h:"A king lives here"}];
+function startWord(){
+ setHead("🔤 Word Scramble","Unscramble the word — use the hint if you need it");
+ var list=shuffle(wordPool.slice()).slice(0,10); var idx=0,score=0; var body=document.getElementById('gameBody');
+ function render(){
+   if(idx>=list.length){body.innerHTML=resultHTML("🎉","Word Wizard!",score,"You finished 10 words!");return;}
+   var item=list[idx]; var scr=shuffle(item.w.split('')).join(' ');
+   body.innerHTML='<div class="hud"><span>Word '+(idx+1)+' / 10</span><span>⭐ Score: '+score+'</span></div><div class="qbox"><small style="font-weight:900">UNSCRAMBLE THIS</small><h3 style="letter-spacing:.18em;font-size:32px">'+scr+'</h3><p>💡 Hint: '+item.h+'</p><div class="input-row"><input id="ans" placeholder="Type the word…" autocomplete="off"><button class="btn btn-primary" onclick="checkWord()">Check ✓</button></div><p id="fb" style="font-weight:800;min-height:24px"></p><button onclick="skipWord()" style="background:none;border:none;font-weight:900;text-decoration:underline;min-height:40px">Skip → Show answer</button></div>';
+   document.getElementById('ans').focus();
+   document.getElementById('ans').addEventListener('keydown',function(e){if(e.key==='Enter')checkWord();});
+   window.checkWord=function(){ var v=document.getElementById('ans').value.trim().toUpperCase(); if(v===item.w){score+=100; document.getElementById('fb').textContent='✅ Correct! +100'; setTimeout(function(){idx++;render();},900);} else document.getElementById('fb').textContent='❌ Try again!'; };
+   window.skipWord=function(){ document.getElementById('fb').textContent='The word was: '+item.w; setTimeout(function(){idx++;render();},1100); };
+ }
+ render();
+}
+/* MATHS */
+function startMaths(){
+ setHead("⚡ Quick Maths Sprint","60 seconds — how many can you solve?");
+ var body=document.getElementById('gameBody'); var score=0,count=0,timeLeft=60,current=0;
+ function newQ(){ var ops=['+','-','×']; var op=ops[Math.floor(Math.random()*ops.length)]; var a=Math.floor(Math.random()*20)+2; var b=Math.floor(Math.random()*12)+1; if(op==='- '&&b>a){var t=a;a=b;b=t;} if(op==='×'){a=Math.floor(Math.random()*10)+2;b=Math.floor(Math.random()*9)+2;} current= op==='+'?a+b:op==='-'?a-b:a*b; document.getElementById('mq').textContent=a+' '+op+' '+b+' = ?'; document.getElementById('mans').value=''; document.getElementById('mans').focus(); }
+ body.innerHTML='<div class="hud"><span>⏱ <b id="mt">60</b>s</span><span>⭐ Score: <b id="ms">0</b></span><span>✓ Solved: <b id="mc">0</b></span></div><div class="qbox"><h3 id="mq" style="font-size:36px">Ready?</h3><div class="input-row"><input id="mans" type="number" placeholder="Your answer…"><button class="btn btn-primary" onclick="checkMaths()">Go →</button></div><p id="mfb" style="font-weight:800;min-height:24px"></p></div>';
+ window.checkMaths=function(){ var v=parseInt(document.getElementById('mans').value,10); if(v===current){score+=20;count++;document.getElementById('mfb').textContent='✅ Correct!';}else{document.getElementById('mfb').textContent='❌ It was '+current;} document.getElementById('ms').textContent=score; document.getElementById('mc').textContent=count; newQ(); };
+ document.getElementById('mans').addEventListener('keydown',function(e){if(e.key==='Enter')checkMaths();});
+ newQ();
+ if(window._timer)clearInterval(window._timer);
+ window._timer=setInterval(function(){timeLeft--; var el=document.getElementById('mt'); if(el)el.textContent=timeLeft; if(timeLeft<=0){clearInterval(window._timer); body.innerHTML=resultHTML("⚡","Time Up!",score,"You solved "+count+" sums in 60 seconds!");}},1000);
+}
+/* ODD ONE OUT */
+function startOdd(){
+ setHead("👀 Odd One Out","Find the one that is different — 10 rounds, gets trickier!");
+ var rounds=[["😀","😀","😀","😀","😀","😃"],["🍎","🍎","🍎","🍏","🍎","🍎"],["🐶","🐶","🐱","🐶","🐶","🐶"],["⭐","⭐","⭐","⭐","🌟","⭐"],["🚗","🚗","🚗","🚗","🚗","🚌"],["🌻","🌻","🌷","🌻","🌻","🌻"],["⚽","⚽","🏀","⚽","⚽","⚽"],["🍓","🍓","🍓","🍓","🍒","🍓"],["🐘","🐘","🐘","🦏","🐘","🐘"],["😊","😊","😊","😊","😊","😉"]];
+ // expand each to 12 cells with odd placed randomly
+ var idx=0,score=0; var body=document.getElementById('gameBody');
+ function render(){
+   if(idx>=rounds.length){body.innerHTML=resultHTML("👀","Sharp Eyes!",score,"You finished 10 rounds of Odd One Out!");return;}
+   var base=rounds[idx]; var oddEmoji=base.find(function(e,i){return base.indexOf(e)!==i?false: base.filter(function(x){return x===e}).length===1;}) || base[3];
+   // simpler: find unique
+   var counts={}; base.forEach(function(e){counts[e]=(counts[e]||0)+1}); var unique=Object.keys(counts).find(function(k){return counts[k]===1}); var common=Object.keys(counts).find(function(k){return counts[k]>1});
+   var cells=Array(12).fill(common); var pos=Math.floor(Math.random()*12); cells[pos]=unique;
+   body.innerHTML='<div class="hud"><span>Round '+(idx+1)+' / 10</span><span>⭐ Score: '+score+'</span></div><div class="qbox"><h3>Which one is different?</h3><div class="odd-grid">'+cells.map(function(e,i){return '<button class="odd-cell" data-i="'+i+'">'+e+'</button>'}).join('')+'</div><p id="fb" style="font-weight:800;min-height:24px"></p></div>';
+   document.querySelectorAll('.odd-cell').forEach(function(cell){cell.addEventListener('click',function(){ var i=parseInt(cell.dataset.i,10); if(i===pos){score+=100; document.getElementById('fb').textContent='✅ Found it! +100'; setTimeout(function(){idx++;render();},800);} else {score=Math.max(0,score-20); document.getElementById('fb').textContent='❌ That one matches — keep looking!';}});});
+ }
+ render();
+}
+/* SEQUENCE */
+var seqPool=[
+ {q:"2, 4, 6, 8, ?",opts:["9","10","12","14"],a:1,ex:"Counting in 2s."},
+ {q:"5, 10, 15, 20, ?",opts:["22","25","30","20"],a:1,ex:"Counting in 5s."},
+ {q:"1, 3, 6, 10, 15, ?",opts:["18","20","21","25"],a:2,ex:"Add 2,3,4,5,6… so 15+6=21."},
+ {q:"100, 90, 80, 70, ?",opts:["65","60","50","55"],a:1,ex:"Minus 10 each time."},
+ {q:"1, 1, 2, 3, 5, 8, ?",opts:["11","12","13","10"],a:2,ex:"Fibonacci: 5+8=13."},
+ {q:"3, 6, 12, 24, ?",opts:["36","48","32","30"],a:1,ex:"Double each time."},
+ {q:"7, 14, 21, 28, ?",opts:["32","35","42","30"],a:1,ex:"7 times table."},
+ {q:"1, 4, 9, 16, 25, ?",opts:["30","36","49","32"],a:1,ex:"Square numbers: 6×6=36."},
+ {q:"50, 45, 40, 35, ?",opts:["25","30","20","33"],a:1,ex:"Minus 5 each time."},
+ {q:"2, 3, 5, 7, 11, ?",opts:["12","13","15","17"],a:1,ex:"Prime numbers — next is 13."}
+];
+function startSequence(){
+ setHead("🔢 What Comes Next?","Spot the pattern — 10 puzzles");
+ var qs=shuffle(seqPool.slice()); var idx=0,score=0; var body=document.getElementById('gameBody');
+ function render(){
+   if(idx>=qs.length){body.innerHTML=resultHTML("🏆","Pattern Pro!",score,"You finished all 10 sequences!");return;}
+   var item=qs[idx];
+   body.innerHTML='<div class="hud"><span>Puzzle '+(idx+1)+' / 10</span><span>⭐ Score: '+score+'</span></div><div class="qbox"><small style="font-weight:900">WHAT COMES NEXT?</small><h3 style="font-size:30px">'+item.q+'</h3><div class="options">'+item.opts.map(function(o,i){return '<button class="opt" onclick="ansSeq('+i+')">'+o+'</button>'}).join('')+'</div><p id="fb" style="font-weight:800;min-height:24px"></p></div>';
+   window.ansSeq=function(c){ if(c===item.a){score+=100; document.getElementById('fb').textContent='✅ Correct! '+item.ex;}else{document.getElementById('fb').textContent='❌ '+item.ex;} setTimeout(function(){idx++;render();},1500); };
+ }
+ render();
+}
+</script>
+</body>
+</html>
