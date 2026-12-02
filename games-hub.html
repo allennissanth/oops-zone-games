@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Games Hub — Fun Games for Everyone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +14,13 @@
   --coral:#FF5A3C; --teal:#00BFA6; --blue:#2979FF; --yellow:#FFB300; --pink:#FF4D8D; --green:#00C853; --orange:#FF7A00;
   --shadow:0 10px 30px rgba(23,35,63,.12);
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0F172A; --bg2:#1E293B; --card:#1E293B; --navy:#F8FAFC; --muted:#CBD5E1; --line:#334155; --shadow:0 10px 30px rgba(0,0,0,.4); }
-}
+/* FIX 2026-12-02: removed dark-mode flip. In dark mode --navy became white, so the dark-blue "Today's Challenge" card turned white with white text. Keep light colours always. */
+.hero-card{background:#17233F !important;color:#fff !important}
+.hero-card h3,.hero-card p,.hero-card .mini,.hero-card .mini b,.hero-card .mini span,.hero-card .mini small{color:#fff !important}
+.logo-badge{background:#17233F !important}
+.chip.active{background:#17233F !important;color:#FFD600 !important}
+.back-btn{background:#17233F !important;color:#fff !important}
+.mem-card{background:#17233F !important;color:#fff !important}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--navy)}
 a{color:inherit}
